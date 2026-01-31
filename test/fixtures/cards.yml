@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  board: one
+  column: one
+  title: MyString
+  position: 1
+
+two:
+  board: two
+  column: two
+  title: MyString
+  position: 1
