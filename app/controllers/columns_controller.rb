@@ -25,7 +25,7 @@ class ColumnsController < ApplicationController
 
     respond_to do |format|
       if @column.save
-        format.html { redirect_to @column, notice: "Column was successfully created." }
+        format.html { redirect_to board_path(@column.board_id), notice: "Column was successfully created." }
         format.json { render :show, status: :created, location: @column }
       else
         format.html { render :new, status: :unprocessable_entity }
