@@ -1,0 +1,13 @@
+<%= turbo_stream.append :events do %>
+  <% @events.each do |event| %>
+    <%= render event %>
+  <% end %>
+  <% if @pagy.next.present? %>
+    <%= turbo_frame_tag :event_pagination, src: events_path(page: @pagy.next, format: :turbo_stream), loading: :lazy do  %>
+    <p class="text-center my-10 text-white">Loading more events...</p>
+    <% end %>
+  <% end %>
+<% end %>
+<% unless @pagy.next.present? %>
+  <%= turbo_stream.remove :event_pagination %>
+<% end %>

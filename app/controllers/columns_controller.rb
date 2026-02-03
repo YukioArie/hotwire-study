@@ -8,6 +8,7 @@ class ColumnsController < ApplicationController
 
   # GET /columns/1 or /columns/1.json
   def show
+    @cards = @column.cards.ordered
   end
 
   # GET /columns/new

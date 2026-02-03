@@ -1,0 +1,4 @@
+<%= turbo_stream.replace :new_event do %>
+    <%= render "new_event" %>
+<% end %>
+<%= turbo_stream.append :events, @event %>

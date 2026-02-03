@@ -1,10 +1,9 @@
 <%= form_with(model: column, class: "contents") do |form| %>
   <%= form.hidden_field :board_id, value: params[:board_id] || column.board_id %>
   <% if column.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(column.errors.count, "error") %> prohibited this column from being saved:</h2>
-
-      <ul class="list-disc ml-6">
+    <div id="error_explanation" class="bg-red-500/20 border border-red-500/50 text-red-300 px-4 py-3 font-medium rounded-lg mb-6">
+      <h2 class="font-semibold mb-2"><%= pluralize(column.errors.count, "error") %> prohibited this column from being saved:</h2>
+      <ul class="list-disc ml-6 text-sm">
         <% column.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -12,22 +11,25 @@
     </div>
   <% end %>
 
-  <div class="my-5">
-    <%= form.label :color %>
-    <%= form.text_field :color, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": column.errors[:color].none?, "border-red-400 focus:outline-red-600": column.errors[:color].any?}] %>
+  <div class="mb-6">
+    <%= form.label :name, class: "block text-sm font-medium text-slate-300 mb-2" %>
+    <%= form.text_field :name, value: column.name.presence || "Column #{Board.find_by(id: params[:board_id])&.columns&.count.to_i + 1}", class: ["block w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all", {"border-slate-600 focus:ring-purple-500 focus:border-purple-500": column.errors[:name].none?, "border-red-500 focus:ring-red-500 focus:border-red-500": column.errors[:name].any?}], placeholder: "Enter column name..." %>
   </div>
 
-  <div class="my-5">
-    <%= form.label :name %>
-    <%= form.text_field :name, value: column.name.presence || "Coluna #{Board.find_by(id: params[:board_id])&.columns&.count.to_i + 1}", class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": column.errors[:name].none?, "border-red-400 focus:outline-red-600": column.errors[:name].any?}] %>
+  <div class="mb-6">
+    <%= form.label :color, class: "block text-sm font-medium text-slate-300 mb-2" %>
+    <div class="flex items-center space-x-3">
+      <%= form.color_field :color, value: column.color.presence || "#8b5cf6", class: "w-12 h-12 rounded-lg border-2 border-slate-600 cursor-pointer bg-transparent" %>
+      <%= form.text_field :color, value: column.color.presence || "#8b5cf6", class: ["flex-1 px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all", {"border-slate-600 focus:ring-purple-500 focus:border-purple-500": column.errors[:color].none?, "border-red-500 focus:ring-red-500 focus:border-red-500": column.errors[:color].any?}], placeholder: "#8b5cf6" %>
+    </div>
   </div>
 
-  <div class="my-5">
-    <%= form.label :position %>
-    <%= form.text_field :position, value: column.position.zero? ? Board.find_by(id: params[:board_id])&.columns&.count.to_i + 1 : column.position, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": column.errors[:position].none?, "border-red-400 focus:outline-red-600": column.errors[:position].any?}] %>
+  <div class="mb-6">
+    <%= form.label :position, class: "block text-sm font-medium text-slate-300 mb-2" %>
+    <%= form.number_field :position, value: column.position.zero? ? Board.find_by(id: params[:board_id])&.columns&.count.to_i + 1 : column.position, class: ["block w-full px-4 py-3 bg-slate-700/50 border rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all", {"border-slate-600 focus:ring-purple-500 focus:border-purple-500": column.errors[:position].none?, "border-red-500 focus:ring-red-500 focus:border-red-500": column.errors[:position].any?}], placeholder: "1" %>
   </div>
 
-  <div class="inline">
-    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  <div class="flex items-center space-x-3">
+    <%= form.submit class: "px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-purple-500/25 transition-all cursor-pointer" %>
   </div>
 <% end %>
