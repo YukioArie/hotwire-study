@@ -8,17 +8,20 @@
   <% end %>
   <%= render "new_event" %>
   <div id="events" class="min-w-full divide-y divide-gray-200 space-y-5">
-    <% if @events.any? %>
-      <% @events.each do |event| %>
-        <%= render event %>
+    <%= turbo_frame_tag "eventos_pagi_#{@pagy.page}", refresh: "morph" do %>
+      <% if @events.any? %>
+        <% @events.each do |event| %>
+          <%= render event %>
+        <% end %>
+      <% else %>
+        <p class="text-center my-10 text-white">No events found.</p>
       <% end %>
+
       <% if @pagy.next.present? %>
-        <%= turbo_frame_tag :event_pagination, src: events_path(page: @pagy.next, format: :turbo_stream), loading: :lazy do %>
+        <%= turbo_frame_tag "eventos_pagi_#{@pagy.next}", src: events_path(name: 'olá', page: @pagy.next), loading: :lazy, refresh: "morph" do %>
           <p class="text-center my-10 text-white">Loading more events...</p>
         <% end %>
       <% end %>
-    <% else %>
-      <p class="text-center my-10 text-white">No events found.</p>
     <% end %>
   </div>
 </div>
